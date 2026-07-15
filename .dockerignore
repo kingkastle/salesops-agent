@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+logs/*.jsonl
+traces/*.json
+data/email_outbox.json
+data/state.db
+.git/
