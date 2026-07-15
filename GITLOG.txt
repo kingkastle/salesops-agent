@@ -1,0 +1,15 @@
+* da506ff (HEAD -> main) docs: document implemented stand-out features in the README
+* 8b6ab17 chore: add Dockerfile packaging artifact and GitHub Actions evaluation workflow
+* ca0e715 feat: add SQLite session state with user/session identifiers and memory isolation
+* b732b5f feat: add monitoring report generator aggregating structured run logs
+* b5c2648 test: add 10-task evaluation suite with md/csv/json reporting and pytest wrapper
+* 5897cb5 feat: add salesops-agent CLI entry point (ask command with --approval)
+* 0fc7473 feat: wire LangChain agent creation and the full runtime pipeline (guardrails, HITL, logging, tracing)
+* c488ff7 feat: add structured JSONL run logging and per-run trace artifacts with redaction
+* 0c646af feat: assemble the guarded agent tool surface (registry wraps every tool with the tool guardrail)
+* ecbcaad feat: add HITL-gated email tools (draft_email safe, send_email requires approval)
+* 5d32e41 feat: implement sandboxed CRM analysis with AST allowlist, restricted builtins, and process timeout
+* 08d55b4 feat: add input/tool/output guardrails and HITL approval primitives
+* 6ba86e8 refactor: extract CRM data access and tools out of the notebook into versioned modules
+* cc19420 feat: extract and version system prompt, agent config, and guardrail policy
+* 524d52f chore: scaffold reproducible project structure and initial README
