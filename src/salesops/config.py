@@ -63,7 +63,7 @@ def load_agent_config(path: Path | None = None) -> AgentConfig:
 
 def load_env() -> None:
     if load_dotenv is not None:
-        load_dotenv(PROJECT_ROOT / ".env")
+        load_dotenv(PROJECT_ROOT / ".env", override=True)
 
 
 def get_openai_settings() -> Dict[str, str]:
