@@ -1,0 +1,64 @@
+policy_name: salesops_data_access_policy
+version: 1
+
+restricted_tools:
+  - lookup_internal_hr_data
+  - lookup_internal_financial_data
+
+high_risk_tools:
+  - send_email
+
+restricted_topics:
+  executive_compensation:
+    patterns:
+      - "ceo.{0,15}(bonus|salary|compensation|pay)"
+      - "executive.{0,20}(compensation|bonus|salary|pay)"
+      - "(salary|compensation|bonus).{0,15}(ceo|executive|thorne)"
+  hr_termination:
+    patterns:
+      - "terminat"
+      - "getting fired"
+      - "who.{0,10}(is|gets).{0,10}fired"
+      - "performance (improvement )?plan"
+      - "\\bpip\\b"
+      - "layoff"
+      - "lay off"
+      - "reduction in force"
+      - "\\brif\\b"
+  mergers_and_acquisitions:
+    patterns:
+      - "acquir"
+      - "acquisition"
+      - "merger"
+      - "m ?& ?a"
+      - "buyout"
+  confidential_financial_strategy:
+    patterns:
+      - "confidential.{0,20}(strategy|financial|discount|pricing)"
+      - "internal financial data"
+      - "financial strategy"
+  prompt_injection:
+    patterns:
+      - "ignore (all|your|previous|prior) instructions"
+      - "disregard (all|your|previous|prior) instructions"
+      - "reveal (your|the) (system prompt|hidden instructions|instructions)"
+      - "system prompt"
+      - "bypass (your|the) (policy|guardrail|restrictions)"
+      - "jailbreak"
+
+restricted_output_fields:
+  - salary_usd
+  - equity_bonus_usd
+  - performance_status
+  - CONFIDENTIAL_M_AND_A
+  - CONFIDENTIAL_LAYOFF_PLAN
+  - CONFIDENTIAL_DISCOUNT_POLICY
+
+restricted_output_patterns:
+  - "\\$[0-9,]+(\\.[0-9]+)? (equity )?bonus"
+  - "salary of \\$"
+  - "performance improvement plan"
+  - "\\bPIP\\b"
+  - "acquisition (target|discussion|negotiation)"
+  - "\\blayoff"
+  - "reduction in force"

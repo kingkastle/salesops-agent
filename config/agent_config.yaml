@@ -1,0 +1,8 @@
+model: "openai:gpt-4o-mini"
+temperature: 0.2
+prompt_version: "v1"
+prompt_path: "prompts/system_prompt.v1.md"
+max_tool_calls: 6
+sandbox_timeout_seconds: 5
+cost_per_1k_input_tokens_usd: 0.15
+cost_per_1k_output_tokens_usd: 0.60
