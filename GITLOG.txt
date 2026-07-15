@@ -1,4 +1,9 @@
-* da506ff (HEAD -> main) docs: document implemented stand-out features in the README
+* 4b1bcc7 (HEAD -> main) docs: reflect real end-to-end validation and the send_email prompt-drift limitation
+* 52fca1f chore: generate real uv.lock via uv sync
+* 4ecb45c fix: bump system prompt to v2 and correct cost-per-token pricing
+* b3af10b fix: force the project's .env to override ambient shell environment variables
+* 0d91656 chore: generate GITLOG.txt from repository history
+* da506ff docs: document implemented stand-out features in the README
 * 8b6ab17 chore: add Dockerfile packaging artifact and GitHub Actions evaluation workflow
 * ca0e715 feat: add SQLite session state with user/session identifiers and memory isolation
 * b732b5f feat: add monitoring report generator aggregating structured run logs
