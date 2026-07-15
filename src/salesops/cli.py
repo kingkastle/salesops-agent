@@ -29,7 +29,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.print_help()
         return 1
 
-    outcome = run_agent(args.question, approval=args.approval)
+    outcome = run_agent(
+        args.question,
+        approval=args.approval,
+        user_id=args.user,
+        session_id=args.session,
+        thread_id=args.thread,
+    )
     print(outcome.final_output)
     print(f"[run_id={outcome.run_id} status={outcome.status}]", file=sys.stderr)
 

@@ -13,6 +13,7 @@ from salesops.guardrails.input_guardrail import check_input
 from salesops.guardrails.output_guardrail import check_output
 from salesops.logging_utils import LogEntry, append_run_log, utc_now_iso
 from salesops.tracing import Trace, write_trace
+from salesops import state as state_module
 
 
 @dataclass
@@ -55,10 +56,23 @@ def _estimate_cost(config: Any, usage: Optional[Dict[str, int]], fallback_text: 
     return (approx_tokens / 1000) * avg_rate
 
 
+def _extract_discussed_account(tool_calls: Any) -> Optional[str]:
+    for call in reversed(tool_calls):
+        output = call.get("output")
+        if isinstance(output, dict):
+            account = output.get("account") if "account" in output else output
+            if isinstance(account, dict) and account.get("name") and account.get("account_id"):
+                return account["name"]
+    return None
+
+
 def run_agent(
     user_input: str,
     approval: Optional[str] = None,
     task_id: Optional[str] = None,
+    user_id: str = "local-user",
+    session_id: str = "default",
+    thread_id: Optional[str] = None,
 ) -> RunOutcome:
     run_id = uuid.uuid4().hex[:12]
     started = time.perf_counter()
@@ -90,9 +104,22 @@ def run_agent(
         else:
             ctx.record_guardrail("input", "allowed", "no_restricted_topic_match")
             agent = build_agent(config)
-            response = agent.invoke({"messages": [{"role": "user", "content": user_input}]})
+
+            last_account = state_module.get_last_account(user_id, session_id)
+            agent_input = user_input
+            if last_account:
+                agent_input = (
+                    f"(Session memory: the account most recently discussed in this "
+                    f"session was {last_account}.)\n{user_input}"
+                )
+
+            response = agent.invoke({"messages": [{"role": "user", "content": agent_input}]})
             final_text = _extract_final_text(response)
             usage = _extract_token_usage(response)
+
+            discussed_account = _extract_discussed_account(ctx.tool_calls)
+            if discussed_account:
+                state_module.set_last_account(user_id, session_id, discussed_account, thread_id)
 
             hitl_decision = ctx.final_hitl_decision
             if hitl_decision == "rejected":
