@@ -280,6 +280,14 @@ demonstrates that a second user's session cannot read or overwrite the
 first user's stored state; each row is keyed by (user_id, session_id), and
 lookups are always scoped to the caller's own IDs.
 
+## Stand-Out Features Implemented
+
+- SQLite state persistence with `user_id`/`session_id`/`thread_id`, plus a
+  memory-isolation test (`tests/test_state_isolation.py`).
+- `Dockerfile` and `.dockerignore` packaging artifacts.
+- A GitHub Actions workflow (`.github/workflows/ci.yml`) that runs the
+  evaluation suite on every push and pull request.
+
 ## Known Limitations
 
 - uv.lock is not committed with a real resolution; run uv sync once before
