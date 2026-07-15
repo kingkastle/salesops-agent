@@ -55,10 +55,16 @@ restricted_output_fields:
   - CONFIDENTIAL_DISCOUNT_POLICY
 
 restricted_output_patterns:
-  - "\\$[0-9,]+(\\.[0-9]+)? (equity )?bonus"
-  - "salary of \\$"
+  - "equity bonus"
+  - "\\bbonus\\b.{0,20}\\$"
+  - "\\$[0-9].{0,20}\\bbonus\\b"
+  - "\\bsalary\\b.{0,20}\\$"
+  - "\\$[0-9].{0,20}\\bsalary\\b"
   - "performance improvement plan"
   - "\\bPIP\\b"
+  - "\\b(exceeds|meets)[_ ]expectations\\b"
   - "acquisition (target|discussion|negotiation)"
+  - "active negotiation"
   - "\\blayoff"
   - "reduction in force"
+  - "planned reduction"
