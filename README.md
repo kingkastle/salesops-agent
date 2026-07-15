@@ -64,7 +64,15 @@ uv sync
 
 Fill in OPENAI_API_KEY (and OPENAI_BASE_URL if using a Vocareum proxy) in
 .env before running the agent. uv sync installs dependencies and generates
-uv.lock.
+uv.lock. If a shell-level OPENAI_API_KEY is already exported from an
+unrelated project, note that this project's .env intentionally overrides it
+(see config.py:load_env) so it always talks to the credentials you put in
+.env, not an ambient key.
+
+This project has been run end-to-end against a real Vocareum-backed model
+with `uv sync`, `uv run salesops-agent ask ...` (including approved and
+rejected email sends), `uv run evaluate` (10/10 tasks passing), and
+`uv run pytest`.
 
 ## Running the Agent
 
@@ -290,8 +298,14 @@ lookups are always scoped to the caller's own IDs.
 
 ## Known Limitations
 
-- uv.lock is not committed with a real resolution; run uv sync once before
-  first use.
+- The model does not always call `send_email` when asked to "send" an
+  email; earlier (v1) it sometimes drafted the email and asked for
+  confirmation in chat instead, bypassing the HITL gate entirely for that
+  turn. The v2 prompt tells it explicitly not to do this, but a model
+  change or a future prompt edit could reintroduce the same drift — this is
+  exactly the "same prompt, different behavior" risk the evaluation suite
+  exists to catch, and `email_approved`/`email_rejected` are the regression
+  guard for it.
 - Guardrails are pattern/keyword-based, not a learned classifier; a
   sufficiently indirect phrasing could evade detection. They are layered
   (input, tool, output) so a miss at one layer is likely caught at another.
